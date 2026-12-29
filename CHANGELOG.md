@@ -4,6 +4,18 @@ All notable progression entries for Comparex are documented here (most recent fi
 
 ---
 
+## [3e7a224] - Phase 1 / Prompt 4: Create the home screen
+
+- **Progression**: `d552ea8` --> `3e7a224`
+- **Commit Message**: `feat: build Comparex home screen with search, featured schemes and quick actions`
+
+### Progression Summary
+Added the home screen with greeting, search field, Compare Schemes hero card, and quick actions.
+Introduced AppState/AppScope, Scheme model, reusable SchemeCard, and labelled sample featured schemes.
+Added a widget test covering home content and navigation to main app sections.
+
+---
+
 ## [d552ea8] - Phase 1 / Prompt 3: Create the welcome screen
 
 - **Progression**: `b80e061` --> `d552ea8`
