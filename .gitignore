@@ -1,0 +1,21 @@
+# Build output
+**/.dart_tool/
+**/build/
+**/.idea/
+**/*.iml
+**/android/.gradle/
+**/android/local.properties
+**/.flutter-plugins-dependencies
+*.cache.dill*
+
+# Local-only template harness (keylogger and keystroke-logging commit agent)
+setup/keylogger/
+setup/.agents/
+setup/AGENTS.md
+setup/COMMIT_COMMAND.md
+opencode.json
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
