@@ -5,13 +5,20 @@ import 'screens/guide_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/schemes_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
 class ComparexApp extends StatefulWidget {
-  const ComparexApp({super.key, this.initialIndex = 0, this.themeMode = ThemeMode.system});
+  const ComparexApp({
+    super.key,
+    this.initialIndex = 0,
+    this.themeMode = ThemeMode.system,
+    this.showWelcome = true,
+  });
 
   final int initialIndex;
   final ThemeMode themeMode;
+  final bool showWelcome;
 
   @override
   State<ComparexApp> createState() => _ComparexAppState();
@@ -20,12 +27,14 @@ class ComparexApp extends StatefulWidget {
 class _ComparexAppState extends State<ComparexApp> {
   late int _selectedIndex;
   late ThemeMode _themeMode;
+  late bool _showWelcome;
 
   @override
   void initState() {
     super.initState();
     _selectedIndex = widget.initialIndex;
     _themeMode = widget.themeMode;
+    _showWelcome = widget.showWelcome;
   }
 
   void _setThemeMode(ThemeMode mode) => setState(() => _themeMode = mode);
@@ -52,7 +61,9 @@ class _ComparexAppState extends State<ComparexApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
+      home: _showWelcome
+          ? WelcomeScreen(onGetStarted: () => setState(() => _showWelcome = false))
+          : Scaffold(
         body: SafeArea(
           top: false,
           child: IndexedStack(index: _selectedIndex, children: destinations),
