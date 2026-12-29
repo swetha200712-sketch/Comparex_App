@@ -4,6 +4,18 @@ All notable progression entries for Comparex are documented here (most recent fi
 
 ---
 
+## [b80e061] - Phase 1 / Prompt 2: Design the application theme
+
+- **Progression**: `06b1cc3` --> `b80e061`
+- **Commit Message**: `style: apply dark green and white accessible Material 3 theme`
+
+### Progression Summary
+Introduced AppColors with dark green primary, white cards, and light sage background.
+Set readable 16px body text, generous line height, rounded 22px cards, and 54px buttons.
+Kept high contrast in both light and dark modes with simple outline icons and large tap targets.
+
+---
+
 ## [06b1cc3] - Phase 1 / Prompt 1: Create the mobile application
 
 - **Progression**: `f136f6d` --> `06b1cc3`
