@@ -62,4 +62,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Citizen ID: 25BIT106'), findsOneWidget);
   });
+
+  testWidgets('Profile screen allows entering and updating details', (tester) async {
+    await tester.pumpWidget(const ComparexApp(showWelcome: false));
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your Details'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField).at(0), 'Asha Devi');
+    await tester.enterText(find.byType(TextFormField).at(1), '34');
+    await tester.enterText(find.byType(TextFormField).at(2), '150000');
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save Details'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Details saved on this device'), findsOneWidget);
+  });
 }

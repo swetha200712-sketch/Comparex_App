@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
+import '../models/user_profile.dart';
 import '../providers/app_state.dart';
 import '../widgets/app_logo.dart';
+import '../widgets/profile_form.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -42,6 +44,18 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 22),
+          Text('Your Details', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: ProfileForm(
+                initialProfile: appState.profile ?? const UserProfile(),
+                onSave: appState.updateProfile,
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
           SegmentedButton<ThemeMode>(

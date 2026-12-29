@@ -15,11 +15,13 @@ class ComparexApp extends StatefulWidget {
     this.initialIndex = 0,
     this.themeMode = ThemeMode.system,
     this.showWelcome = true,
+    this.appState,
   });
 
   final int initialIndex;
   final ThemeMode themeMode;
   final bool showWelcome;
+  final AppState? appState;
 
   @override
   State<ComparexApp> createState() => _ComparexAppState();
@@ -32,9 +34,12 @@ class _ComparexAppState extends State<ComparexApp> {
   @override
   void initState() {
     super.initState();
-    _appState = AppState()
-      ..setTab(widget.initialIndex)
-      ..setThemeMode(widget.themeMode);
+    _appState = widget.appState ?? AppState();
+    if (widget.appState == null) {
+      _appState
+        ..setTab(widget.initialIndex)
+        ..setThemeMode(widget.themeMode);
+    }
     _showWelcome = widget.showWelcome;
   }
 
