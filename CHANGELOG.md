@@ -4,6 +4,18 @@ All notable progression entries for Comparex are documented here (most recent fi
 
 ---
 
+## [2b23bc9] - Phase 1 / Prompt 5: Add bottom navigation
+
+- **Progression**: `3e7a224` --> `2b23bc9`
+- **Commit Message**: `feat: add five-section bottom navigation with profile screen`
+
+### Progression Summary
+Configured bottom navigation with Home, Schemes, Compare, Saved, and Profile sections.
+Replaced the template Guide tab with a Profile screen carrying theme selection and app ID details.
+Aligned all section screens with the shared Material 3 style and updated navigation widget tests.
+
+---
+
 ## [3e7a224] - Phase 1 / Prompt 4: Create the home screen
 
 - **Progression**: `d552ea8` --> `3e7a224`
