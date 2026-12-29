@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'providers/app_state.dart';
 import 'screens/compare_screen.dart';
-import 'screens/guide_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/schemes_screen.dart';
 import 'screens/welcome_screen.dart';
@@ -72,18 +72,15 @@ class _ComparexAppState extends State<ComparexApp> {
 
     final destinations = <Widget>[
       HomeScreen(
-        onCompare: () => goTo(1),
-        onBrowseSchemes: () => goTo(2),
+        onCompare: () => goTo(2),
+        onBrowseSchemes: () => goTo(1),
         onOpenSaved: () => goTo(3),
         onOpenProfile: () => goTo(4),
       ),
-      CompareScreen(onBrowseSchemes: () => goTo(2)),
       const SchemesScreen(),
+      CompareScreen(onBrowseSchemes: () => goTo(1)),
       const SavedScreen(),
-      GuideScreen(
-        themeMode: _appState.themeMode,
-        onThemeModeChanged: _appState.setThemeMode,
-      ),
+      const ProfileScreen(),
     ];
 
     return Scaffold(
@@ -96,10 +93,10 @@ class _ComparexAppState extends State<ComparexApp> {
         onDestinationSelected: goTo,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.compare_arrows_outlined), selectedIcon: Icon(Icons.compare_arrows), label: 'Compare'),
           NavigationDestination(icon: Icon(Icons.account_balance_outlined), selectedIcon: Icon(Icons.account_balance), label: 'Schemes'),
+          NavigationDestination(icon: Icon(Icons.compare_arrows_outlined), selectedIcon: Icon(Icons.compare_arrows), label: 'Compare'),
           NavigationDestination(icon: Icon(Icons.bookmark_border), selectedIcon: Icon(Icons.bookmark), label: 'Saved'),
-          NavigationDestination(icon: Icon(Icons.help_outline), selectedIcon: Icon(Icons.help), label: 'Guide'),
+          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );

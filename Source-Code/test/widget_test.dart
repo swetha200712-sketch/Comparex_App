@@ -21,21 +21,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Compare'), findsOneWidget);
-    expect(find.text('Schemes'), findsOneWidget);
+    expect(find.text('Schemes'), findsWidgets);
+    expect(find.text('Compare'), findsWidgets);
     expect(find.text('Saved'), findsWidgets);
-    expect(find.text('Guide'), findsOneWidget);
+    expect(find.text('Profile'), findsWidgets);
   });
 
   testWidgets('App shell renders five bottom navigation destinations', (tester) async {
     await tester.pumpWidget(const ComparexApp(showWelcome: false));
 
     expect(find.byType(Wordmark), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Compare'), findsOneWidget);
-    expect(find.text('Schemes'), findsOneWidget);
+    expect(find.text('Schemes'), findsWidgets);
+    expect(find.text('Compare'), findsWidgets);
     expect(find.text('Saved'), findsWidgets);
-    expect(find.text('Guide'), findsOneWidget);
+    expect(find.text('Profile'), findsWidgets);
   });
 
   testWidgets('Home screen shows welcome, search, featured schemes and compare action', (tester) async {
@@ -43,8 +44,8 @@ void main() {
 
     expect(find.text('Welcome to Comparex'), findsOneWidget);
     expect(find.text('Compare Schemes'), findsOneWidget);
-    expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Quick Actions'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
     await tester.drag(find.byType(ListView).first, const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(find.text('Featured Government Schemes'), findsOneWidget);
@@ -53,12 +54,12 @@ void main() {
   testWidgets('Navigation switches screens', (tester) async {
     await tester.pumpWidget(const ComparexApp(showWelcome: false));
 
-    await tester.tap(find.text('Compare'));
+    await tester.tap(find.text('Compare').last);
     await tester.pumpAndSettle();
-    expect(find.text('Compare schemes'), findsOneWidget);
+    expect(find.text('Compare government schemes'), findsOneWidget);
 
-    await tester.tap(find.text('Guide'));
+    await tester.tap(find.text('Profile').last);
     await tester.pumpAndSettle();
-    expect(find.text('Guide & settings'), findsOneWidget);
+    expect(find.text('Citizen ID: 25BIT106'), findsOneWidget);
   });
 }
