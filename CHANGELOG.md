@@ -4,6 +4,18 @@ All notable progression entries for Comparex are documented here (most recent fi
 
 ---
 
+## [06b1cc3] - Phase 1 / Prompt 1: Create the mobile application
+
+- **Progression**: `f136f6d` --> `06b1cc3`
+- **Commit Message**: `feat: create Comparex app with ID 25BIT106 and Android emulator setup`
+
+### Progression Summary
+Renamed the Flutter project to Comparex with a clean screen, theme, and config structure.
+Set the Android application ID to com.comparex.app25BIT106 (embedding 25BIT106 in a valid package name) and added AppConfig.appId.
+Verified the app launches on the Android emulator emulator-5554 and saved screenshot 01-app-shell.png.
+
+---
+
 ## [f136f6d] - Comparex implementation plan
 
 - **Progression**: `262e79b` --> `f136f6d`
