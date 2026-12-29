@@ -4,6 +4,18 @@ All notable progression entries for Comparex are documented here (most recent fi
 
 ---
 
+## [d552ea8] - Phase 1 / Prompt 3: Create the welcome screen
+
+- **Progression**: `b80e061` --> `d552ea8`
+- **Commit Message**: `feat: add Comparex welcome screen with logo and comparison illustration`
+
+### Progression Summary
+Added a dark-green welcome screen with the Comparex logo, wordmark, description, and Get Started button.
+Created a simple custom illustration of two scheme cards compared side by side.
+Wired Get Started to open the main app shell and added widget tests for the entry flow.
+
+---
+
 ## [b80e061] - Phase 1 / Prompt 2: Design the application theme
 
 - **Progression**: `06b1cc3` --> `b80e061`
