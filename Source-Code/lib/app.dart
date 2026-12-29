@@ -1,47 +1,71 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/calculator_screen.dart';
-import 'screens/dashboard_screen.dart';
+import 'screens/compare_screen.dart';
 import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/saved_screen.dart';
+import 'screens/schemes_screen.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class ComparexApp extends StatefulWidget {
+  const ComparexApp({super.key, this.initialIndex = 0, this.themeMode = ThemeMode.system});
+
+  final int initialIndex;
+  final ThemeMode themeMode;
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<ComparexApp> createState() => _ComparexAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
-  int _selectedIndex = 0;
+class _ComparexAppState extends State<ComparexApp> {
+  late int _selectedIndex;
+  late ThemeMode _themeMode;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialIndex;
+    _themeMode = widget.themeMode;
+  }
+
+  void _setThemeMode(ThemeMode mode) => setState(() => _themeMode = mode);
+
+  void _goTo(int index) => setState(() => _selectedIndex = index);
 
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
+      HomeScreen(
+        onCompare: () => _goTo(1),
+        onBrowseSchemes: () => _goTo(2),
+        onOpenSaved: () => _goTo(3),
+      ),
+      CompareScreen(onBrowseSchemes: () => _goTo(2)),
+      const SchemesScreen(),
+      const SavedScreen(),
+      GuideScreen(themeMode: _themeMode, onThemeModeChanged: _setThemeMode),
     ];
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'Comparex',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
       home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
+        body: SafeArea(
+          top: false,
+          child: IndexedStack(index: _selectedIndex, children: destinations),
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+          onDestinationSelected: _goTo,
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+            NavigationDestination(icon: Icon(Icons.compare_arrows_outlined), selectedIcon: Icon(Icons.compare_arrows), label: 'Compare'),
+            NavigationDestination(icon: Icon(Icons.account_balance_outlined), selectedIcon: Icon(Icons.account_balance), label: 'Schemes'),
+            NavigationDestination(icon: Icon(Icons.bookmark_border), selectedIcon: Icon(Icons.bookmark), label: 'Saved'),
+            NavigationDestination(icon: Icon(Icons.help_outline), selectedIcon: Icon(Icons.help), label: 'Guide'),
           ],
         ),
       ),
