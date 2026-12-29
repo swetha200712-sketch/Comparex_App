@@ -4,6 +4,18 @@ All notable progression entries for Comparex are documented here (most recent fi
 
 ---
 
+## [6943603] - Phase 2 / Prompt 6: Create a user profile
+
+- **Progression**: `2b23bc9` --> `6943603`
+- **Commit Message**: `feat: add editable user profile with local persistence`
+
+### Progression Summary
+Added UserProfile model, SharedPreferences LocalStorage service, and reusable ProfileForm.
+Profile screen now supports name, age, gender, occupation, annual income, state, and district.
+Profile and theme preferences are saved on the device and restored on startup.
+
+---
+
 ## [2b23bc9] - Phase 1 / Prompt 5: Add bottom navigation
 
 - **Progression**: `3e7a224` --> `2b23bc9`
